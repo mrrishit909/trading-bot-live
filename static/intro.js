@@ -881,7 +881,7 @@
     tween($("#uWatch"), UNI.rows.length, paintInt); tween($("#uUp"), UNI.n_up, paintInt);
     tween($("#uCross"), UNI.n_cross, paintInt); tween($("#uShort"), (UNI.shortlist || []).length, paintInt);
     tween($("#uHeld"), heldN, paintInt);
-    $("#uStatus").textContent = "Live scan · " + fmt.int(UNI.rows.length) + " stars placed · " + new Date().toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+    $("#uStatus").textContent = "Scan of " + String(DATA.now || "").slice(0, 10) + " · " + fmt.int(UNI.rows.length) + " stars placed";
     const fs = $("#fUp"); if (fs) tween(fs, UNI.n_up, paintInt);
   }
 
@@ -893,7 +893,7 @@
       [fmt.int(r.universe), "Stocks scanned", "every 30 min while the market is open", null],
       [UNI ? fmt.int(UNI.n_up) : "—", "Trending up", "5-day average above the 20-day", "fUp"],
       [fmt.int(r.shortlist), "Shortlist", "strongest momentum, not overbought", null],
-      [String(Math.max(0, (r.max_held || 0) - held)), "Open slots", "of " + (r.max_held || "—") + " · " + held + " held now", null],
+      [String(Math.max(0, (r.max_held || 0) - held)), "Open slots", "of " + (r.max_held || "—") + " · " + held + " held", null],
       [fmt.int(DATA.fills_today), "Trades today", "filled orders, every robot", null],
     ];
     steps.forEach((s, i) => {
@@ -1396,10 +1396,10 @@
     $("#uStatus").textContent = "Placeholder stars · scanning " + fmt.int(R().universe) + " stocks (first load can take ~20s)";
     getJSON("/trading-bot-live/api/universe").then((u) => {
       uniLoading = false;
-      if (u.error || !u.rows) { $("#uStatus").textContent = "Live scan unavailable · showing placeholder stars"; return; }
+      if (u.error || !u.rows) { $("#uStatus").textContent = "Scan unavailable · showing placeholder stars"; return; }
       UNI = u; renderUniverse(); buildSectorLabels();
       if (FIELD && FIELD.state === "galaxy") FIELD.setState("galaxy", true);
-    }).catch(() => { uniLoading = false; $("#uStatus").textContent = "Live scan unavailable · showing placeholder stars"; });
+    }).catch(() => { uniLoading = false; $("#uStatus").textContent = "Scan unavailable · showing placeholder stars"; });
   }
   function loadExtras() {
     getJSON("/trading-bot-live/api/extras").then((x) => {
